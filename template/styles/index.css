@@ -1,0 +1,383 @@
+/* TrueType 파일을 직접 쓴다. CFF(OTF, woff2) 글꼴은 Chromium이 PDF에 Type 3로 넣는다. */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-display: block;
+  src: url('./fonts/Pretendard-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-display: block;
+  src: url('./fonts/Pretendard-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-display: block;
+  src: url('./fonts/Pretendard-SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-display: block;
+  src: url('./fonts/JetBrainsMono-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-display: block;
+  src: url('./fonts/JetBrainsMono-Bold.ttf') format('truetype');
+}
+/* 띄어쓰기 표시 ␣ (U+2423). 코드 글꼴과 본문 글꼴 어디에 적어도 같은 모양으로 나온다. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-display: block;
+  src: url('./fonts/OpenBox-Medium.ttf') format('truetype');
+  unicode-range: U+2423;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-display: block;
+  src: url('./fonts/OpenBox-Bold.ttf') format('truetype');
+  unicode-range: U+2423;
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-display: block;
+  src: url('./fonts/OpenBox-Medium.ttf') format('truetype');
+  unicode-range: U+2423;
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-display: block;
+  src: url('./fonts/OpenBox-Bold.ttf') format('truetype');
+  unicode-range: U+2423;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #595959;
+  --faint: #8c8c8c;
+  --rule: #c8c8c8;
+  --paper: #ffffff;
+  --accent: #1f497d;
+  --accent-soft: #e8edf4;
+  --red: #d0211c;
+  --band: #ffe699;
+  --band-bar: #e69f00;
+  --chg: #c55a11;
+  --chg-bg: #fbe5d6;
+  --code-bg: #f4f4f2;
+  --lnum: #8c8c8c;
+  --out-bg: #1e1e1e;
+  --out-fg: #e8e8e8;
+  --out-new: #ffe699;
+  --global: #1f497d;
+  --global-soft: #e8edf4;
+  --local: #548235;
+  --local-soft: #e9f2e1;
+  --t-kw: #7c3aed;
+  --t-str: #0f7b3f;
+  --t-num: #b45309;
+  --t-fn: #1d4ed8;
+  --t-com: #8b949e;
+  --t-op: #333333;
+  --sp: #0d9488;
+  --sp-dark: #5eead4;
+  /* 제목 아래 줄, 표 머리 바탕, 글 속 코드 조각. 2026년까지 쓰던 PowerPoint 덱의 색을 따른다. */
+  --title-rule: #7f9bc1;
+  --th-bg: #eeece1;
+  --code-inline: #c00000;
+  --code-inline-bg: #f2f2f2;
+  /* 모서리. 상자는 거의 각지게 그린다. */
+  --r-box: 3px;
+  --r-tag: 3px;
+  --r-sm: 2px;
+  /* 글자 크기. 슬라이드(1280x720) 기준이며, 모든 부품이 이 값을 쓴다.
+     읽어야 하는 글은 --fs-small(20px) 이상, 상자 머리말 같은 표지만 --fs-label을 쓴다. */
+  --fs-title: 36px;
+  --lh-title: 48px;
+  --fs-body: 28px; /* 본문 첫 수준 */
+  --lh-body: 42px;
+  --fs-sub: 24px; /* 둘째 수준, 옆 설명, 표와 상자 속 글 */
+  --lh-sub: 36px;
+  --fs-small: 20px; /* 캡션, 작은 설명 */
+  --lh-small: 30px;
+  --fs-label: 16px; /* 상자 머리말, 탭, 자료형 표지 */
+  --lh-label: 24px;
+  --fs-nav: 16px; /* 위쪽 로드맵 */
+  --fs-foot: 13px;
+  --fs-code: 26px; /* 코드 */
+  --lh-code: 38px;
+  --fs-code-s: 22px; /* 긴 코드용 작은 크기 */
+  --lh-code-s: 34px;
+  --fs-out: 24px; /* 출력 */
+  --lh-out: 36px;
+  /* 배치. 본문은 x 56~1224, y 156~676이고 제목 줄은 y 56에서 시작한다.
+     좌우로 나눌 때는 왼쪽 664, 사이 24, 오른쪽 480이다. */
+  --pad-x: 56px;
+  --title-top: 56px;
+  --body-top: 156px;
+  --body-bottom: 44px;
+  --col-l: 664px;
+  --col-gap: 24px;
+  --col-r: 480px;
+  --tab-h: 33px; /* 상자 왼쪽 위 탭의 높이 (아래 테두리 포함) */
+  --sans: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'JetBrains Mono', 'Pretendard', monospace;
+}
+
+/* 코드 토큰 색. 빨강은 강조 상자에만 쓴다. */
+.tok-kw { color: var(--t-kw); }
+.tok-str { color: var(--t-str); }
+.tok-num { color: var(--t-num); }
+.tok-fn { color: var(--t-fn); }
+.tok-com { color: var(--t-com); }
+.tok-op { color: var(--t-op); }
+.tok-id { color: var(--ink); }
+
+/* 글 속의 코드 조각 */
+.lec-body :is(p, li, td, th, .task-list-item > label) > code,
+.lec-body .inline-code {
+  padding: 1px 7px;
+  border-radius: var(--r-sm);
+  background: var(--code-inline-bg);
+  color: var(--code-inline);
+  font-family: var(--mono);
+  /* 코드 글꼴은 같은 크기에서 본문 글꼴보다 커 보여 조금 줄이되, 가장 작은 글 크기 아래로는 내리지 않는다. */
+  font-size: max(0.88em, var(--fs-small));
+  font-weight: 500;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+  white-space: nowrap;
+}
+
+/* 띄어쓰기 표시. 부품이 공백 자리에 그리거나 <Sp />로 직접 넣는다. */
+.sp {
+  color: var(--sp);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-variant-ligatures: none;
+}
+.ob .sp {
+  color: var(--sp-dark);
+}
+
+/* 점검 목록. Markdown의 `- [ ]`는 □, `- [x]`는 ✓가 든 □로 그린다. 발표 중에 항목을 누르면 ✓가 켜지고 꺼진다. */
+.lec-body li.task-list-item {
+  padding-left: 40px;
+}
+.lec-body li.task-list-item::before {
+  content: '□';
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ink);
+}
+.lec-body li.task-list-item:has(> .task-list-item-checkbox:checked)::after {
+  content: '✓';
+  position: absolute;
+  left: 5px;
+  top: -3px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.task-list-item-checkbox {
+  display: none;
+}
+.task-list-item > label {
+  cursor: pointer;
+}
+
+/* PDF로 내보낼 때는 움직임 없이 최종 모습만 그린다. */
+.is-print *,
+.is-print *::before,
+.is-print *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 상자 왼쪽 위의 탭: 파일 이름, '대화창', '문법' */
+.box-tab {
+  /* 줄 상자를 만들지 않는 block으로 두어 높이가 정확히 --tab-h가 된다. */
+  display: block;
+  width: max-content;
+  box-sizing: border-box;
+  height: var(--tab-h);
+  padding: 4px 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: var(--lh-label);
+  color: var(--muted);
+  background: #ebebeb;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-bottom-right-radius: var(--r-box);
+  white-space: nowrap;
+}
+
+/* 옆 설명의 네모 글머리표. 둘째 수준 글 크기에 맞춘다. */
+.side-list ul,
+.run-side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.side-list li,
+.run-side li {
+  position: relative;
+  margin-bottom: 14px;
+  padding-left: 24px;
+  text-wrap: pretty;
+}
+.side-list li::before,
+.run-side li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: calc((var(--lh-sub) - 9px) / 2);
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+}
+
+/* 실습 슬라이드에서 코드 상자 오른쪽에 두는 글 */
+.run-side {
+  position: absolute;
+  left: calc(var(--col-l) + var(--col-gap));
+  top: 8px;
+  width: var(--col-r);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+}
+.run-side code,
+.prec code {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+/* 본문을 좌우로 나눌 때: 왼쪽 글, 오른쪽 상자 */
+.col-l {
+  width: var(--col-l);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.col-l > ul {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.col-l > ul > li {
+  position: relative;
+  padding-left: 28px;
+  text-wrap: pretty;
+}
+.col-l > ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc((var(--lh-body) - 11px) / 2);
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+.col-r {
+  position: absolute;
+  left: calc(var(--col-l) + var(--col-gap));
+  top: 0;
+  width: var(--col-r);
+}
+.lec-body > ul + .rc {
+  margin-top: 18px;
+}
+
+/* 그림과 표 아래의 굵은 대괄호 캡션 */
+.figcap {
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: var(--lh-small);
+  color: var(--ink);
+}
+
+/* 연산자 우선순위 표 */
+.prec {
+  width: 860px;
+  margin: 0 auto;
+  padding: 10px 16px 6px;
+}
+.prec-expr {
+  margin-bottom: 22px;
+  text-align: center;
+  font-family: var(--mono);
+  /* 식 하나만 크게 보인다. ExprLadder와 같은 크기 */
+  font-size: calc(var(--fs-code) + 8px);
+  font-weight: 500;
+  line-height: calc(var(--lh-code) + 16px);
+  white-space: pre;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+.prec-table {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.prec-head,
+.prec-row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+  padding: 0 24px;
+}
+.prec-head {
+  height: 48px;
+  border-bottom: 1px solid var(--ink);
+  background: #f0f0f0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: var(--lh-small);
+}
+.prec-row {
+  height: 60px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+}
+.prec-row + .prec-row {
+  border-top: 1px solid var(--rule);
+}
+.prec-row code {
+  font-size: 1em;
+  font-weight: 700;
+  white-space: pre;
+}
+
+/* 지목 단계의 물음표 표지 (composables/useSteps.ts의 useAskSteps). 자리를 늘 차지해 글이 밀리지 않는다. */
+.ask-pill {
+  display: inline-block;
+  margin-left: 18px;
+  padding: 0 13px;
+  border-radius: var(--r-tag);
+  background: var(--band-bar);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: var(--lh-small);
+  vertical-align: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ask-pill.ask-on {
+  opacity: 1;
+}

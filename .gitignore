@@ -1,0 +1,15 @@
+node_modules/
+.slidev/
+.DS_Store
+__pycache__/
+
+# 내보낸 결과물. 덱 폴더에 생긴다 (npm run export, npm run build).
+/*/*.pdf
+/template/*/*.pdf
+/*/png/
+/template/*/png/
+# 교표 원본은 내보낸 결과물이 아니므로 둔다.
+!/template/assets/*.pdf
+/dist/
+# 배포용 PDF를 내보내는 동안만 덱 폴더에 있는 임시 덱
+.handout-*.md

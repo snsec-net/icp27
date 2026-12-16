@@ -1,0 +1,25 @@
+{
+  "name": "icp27-slides",
+  "private": true,
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "scripts": {
+    "dev": "node template/tools/cli.mjs dev",
+    "data": "node template/tools/cli.mjs data",
+    "check": "node template/tools/cli.mjs check",
+    "export": "node template/tools/cli.mjs export",
+    "build": "node template/tools/cli.mjs build"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "latest",
+    "@slidev/cli": "latest",
+    "@slidev/theme-default": "latest",
+    "pretendard": "latest",
+    "pyodide": "^314.0.8",
+    "shiki": "latest",
+    "vue": "latest"
+  },
+  "devDependencies": {
+    "playwright-chromium": "latest"
+  }
+}

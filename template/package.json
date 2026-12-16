@@ -1,0 +1,6 @@
+{
+  "name": "pintro-slidev-template",
+  "private": true,
+  "description": "모든 덱이 함께 쓰는 부품 모음. 덱의 머리말 addons가 이 폴더를 가리킨다. Slidev는 애드온 폴더에서 package.json을 읽으므로 이 파일이 있어야 한다.",
+  "type": "module"
+}
