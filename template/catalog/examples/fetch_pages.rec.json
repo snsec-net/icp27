@@ -1,0 +1,59 @@
+{
+ "key": "df16dd71e8b6fbf65595094a398846863a34f2415176e902cf0e48ce51fdde9a",
+ "made": "2026-12-15 21:01:21",
+ "python": "3.12.9",
+ "result": {
+  "steps": [
+   {
+    "kind": "start",
+    "line": null,
+    "frames": [
+     {
+      "id": "global",
+      "name": "전역",
+      "kind": "global",
+      "line": null,
+      "vars": []
+     }
+    ],
+    "stdout": "",
+    "stdout_new": "",
+    "caption": "실행 전"
+   },
+   {
+    "kind": "end",
+    "line": null,
+    "frames": [
+     {
+      "id": "global",
+      "name": "전역",
+      "kind": "global",
+      "line": null,
+      "vars": []
+     }
+    ],
+    "stdout": "python.org 200 52824\npypi.org 200 27996\n요청 완료\n",
+    "stdout_new": "python.org 200 52824\npypi.org 200 27996\n요청 완료\n",
+    "caption": "실행 끝"
+   }
+  ],
+  "inputs": [],
+  "recording": {
+   "duration": 2.329,
+   "lines": [
+    {
+     "t": 0.232,
+     "text": "python.org 200 52824"
+    },
+    {
+     "t": 1.319,
+     "text": "pypi.org 200 27996"
+    },
+    {
+     "t": 2.329,
+     "text": "요청 완료"
+    }
+   ]
+  }
+ }
+}

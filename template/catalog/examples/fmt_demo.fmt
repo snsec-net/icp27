@@ -1,0 +1,5 @@
+'{:10.3f}'.format(3.1415926)
+'{:<10}'.format('Python')
+'{:>10}'.format('Python')
+'{:^10}'.format('Python')
+'{:05d}'.format(42)

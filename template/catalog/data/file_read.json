@@ -1,0 +1,1 @@
+{"file":"hello.txt","text":"Hello\nWorld!\n","open":"fp = open('hello.txt')","steps":[{"op":"fp.read(2)","result":"'He'","pos":2},{"op":"fp.readline()","result":"'llo\\n'","pos":6},{"op":"fp.readline()","result":"'World!\\n'","pos":13},{"op":"fp.read()","result":"''","pos":13}]}

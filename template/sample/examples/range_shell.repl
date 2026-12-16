@@ -1,0 +1,5 @@
+range(5)
+list(range(5))
+list(range(1, 6))
+list(range(0, 10, 2))
+list(range(1.5))

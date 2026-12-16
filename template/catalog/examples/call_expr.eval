@@ -1,0 +1,5 @@
+def func():
+    print("func() 호출")
+    return 200
+---
+func() + func() * 2

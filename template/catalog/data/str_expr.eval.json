@@ -1,0 +1,1 @@
+{"name":"str_expr","expr":"\"=\" * 3 + \" 합계\"","setup":"","steps":[{"text":"\"=\" * 3 + \" 합계\"","span":[0,7],"sub":"\"=\" * 3","value":"'==='","type":"str"},{"text":"'===' + \" 합계\"","span":[0,13],"from":[0,5],"sub":"'===' + \" 합계\"","value":"'=== 합계'","type":"str"},{"text":"'=== 합계'","span":null,"from":[0,8]}],"result":"'=== 합계'","type":"str"}
